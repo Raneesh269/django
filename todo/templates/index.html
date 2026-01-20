@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="{% url 'add_task' %}">Add Task</a>
+            
+        </nav>
+        <h1>ToDo</h1>
+        <p>{{name}}</p>
+        <ul>
+            {% for task in tasks %}
+            <li>{% if task.is_completed %}<s>{{task.task}} </s>--{% else %} {{task.task}}{% endif %} {{task.date}}  </li>
+            <a href="{% url 'edit_task' task.id %}">Edit</a>
+            <a href="{% url 'delete_task' task.id %}" onclick="return confirmDelete()">Delete</a>
+
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <script>
+        function confirmDelete(){
+            let choice=confirm("Are you sure to delete this task ? ")
+            return choice
+        }
+    </script>
+</body>
+</html>
